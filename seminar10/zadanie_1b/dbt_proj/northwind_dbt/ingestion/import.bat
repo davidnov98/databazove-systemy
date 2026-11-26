@@ -1,0 +1,1 @@
+psql -h localhost -U postgres -d northwind_dbt -f .\1nw_ingestion.sql
