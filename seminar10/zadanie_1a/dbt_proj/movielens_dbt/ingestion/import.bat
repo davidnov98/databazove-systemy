@@ -1,0 +1,1 @@
+psql -h localhost -U postgres -d movielens_dbt -f .\01_ingestion.sql
