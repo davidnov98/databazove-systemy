@@ -1,6 +1,7 @@
 -- Active: 1790669352760@@127.0.0.1@5432@amazonbooks_dbt
 CREATE SCHEMA IF NOT EXISTS bronze;
-
+DROP TABLE IF EXISTS bronze.books, bronze.occupations, bronze.education_levels,
+                     bronze.users, bronze.ratings;
 
 CREATE TABLE bronze.books (
     isbn VARCHAR(30),

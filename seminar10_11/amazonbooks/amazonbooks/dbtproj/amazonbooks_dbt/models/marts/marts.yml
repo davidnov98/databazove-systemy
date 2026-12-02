@@ -1,0 +1,37 @@
+version: 1
+
+models:
+  - name: dim_user
+    columns:
+      - name: user_id
+        data_tests: [unique, not_null]
+  - name: dim_book
+    columns:
+      - name: isbn
+        data_tests: [unique, not_null]
+  - name: dim_date
+    columns:
+      - name: date_id
+        data_tests: [unique, not_null]
+  - name: fact_rating
+    columns:
+      - name: rating_id
+        data_tests: [unique, not_null]
+      - name: dim_user_user_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_user')
+              field: user_id
+      - name: dim_book_isbn
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_book')
+              field: isbn
+      - name: dim_date_date_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_id
