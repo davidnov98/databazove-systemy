@@ -1,6 +1,9 @@
 Nakoľko vek, occupation, a education level sa budú časom meniť použil by som SCD2.
-Pri ostatných tabuľkách stačí SCD1
+Pri ostatných tabuľkách stačí SCD1.
 
+Pre spustenie je potrebný súbor books_clean.csv nakoľko originálny súbor books.csv obsahoval neplatné znaky a tak súbor
+nešlo importnúť do postgres
+https://github.com/davidnov98/databazove-systemy/tree/main/seminar10_11/amazonbooks/amazonbooks/dbtproj/amazonbooks_dbt/ingestion/data
 
 Rating by age group
 
