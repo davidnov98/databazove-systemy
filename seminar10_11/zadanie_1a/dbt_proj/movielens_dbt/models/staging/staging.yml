@@ -1,0 +1,122 @@
+version: 1
+
+models:
+  - name: stg_users
+    description: Ocisteni pouzivatelia z bronze.users.
+    columns:
+      - name: user_id
+        description: Identifikator pouzivatela.
+        data_tests:
+          - unique
+          - not_null
+      - name: age
+        description: Kod vekovej skupiny
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_age_groups')
+              field: age_group_id
+      - name: occupation_id
+        description: Identifikator povolania.
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_occupations')
+              field: occupation_id
+
+  - name: stg_ratings
+    description: Ocistene hodnotenia filmov pouzivatelmi bronze.ratings.
+    columns:
+      - name: rating_id
+        description: Identifikator hodnotenia.
+        data_tests:
+          - unique
+          - not_null
+      - name: user_id
+        description: Pouzivatel, ktory hodnotenie vytvoril.
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_users')
+              field: user_id
+      - name: movie_id
+        description: Hodnoteny film.
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_movies')
+              field: movie_id
+      - name: rating
+        description: Hodnotenie filmu od 1 po 5.
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: [1, 2, 3, 4, 5]
+              quote: false
+      - name: rated_at
+        description: Cas, kedy bolo hodnotenie vytvorene.
+        data_tests:
+          - not_null
+
+  - name: stg_movies
+    description: Ocistené filmy zo zdroja bronze.movies.
+    columns:
+      - name: movie_id
+        description: Identifikator filmu.
+        data_tests:
+          - unique
+          - not_null
+      - name: title
+        description: Nazov filmu.
+        data_tests:
+          - not_null
+
+  - name: stg_occupations
+    description: Ocistene povolania bronze.occupations.
+    columns:
+      - name: occupation_id
+        description: Identifikator povolania.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_age_groups
+    description: Ocistene vekove skupiny bronze.age_groups
+    columns:
+      - name: age_group_id
+        description: Identifikator vekovej skupiny.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_genres
+    description: Ocistene zanre bronze.genres
+    columns:
+      - name: genre_id
+        description: Identifikator zanru.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_genres_movies
+    description: Spojovacia tabulka film-zaner
+    columns:
+      - name: genre_movie_id
+        description: Identifikator zaznamu v tabulke.
+        data_tests:
+          - unique
+          - not_null
+      - name: movie_id
+        description: Film.
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_movies')
+              field: movie_id
+      - name: genre_id
+        description: Zaner.
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_genres')
+              field: genre_id

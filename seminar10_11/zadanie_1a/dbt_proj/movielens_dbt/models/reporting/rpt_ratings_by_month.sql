@@ -5,4 +5,4 @@ SELECT
     COUNT(DISTINCT r.user_id)          AS active_users
 FROM {{ ref('fact_rating') }} r
 JOIN {{ ref('dim_date') }} d ON d.date_id = r.date_id
-GROUP BY DATE_TRUNC('month', d.date
+GROUP BY DATE_TRUNC('month', d.date)

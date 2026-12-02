@@ -1,0 +1,85 @@
+version: 1
+
+models:
+  - name: dim_user
+    description: Dimenzia pouzivatelov s nazvom vekovej skupiny a povolania.
+    columns:
+      - name: user_id
+        description: Identifikator pouzivatela.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_movie
+    description: Dimenzia filmov s priradenymi zanrami.
+    columns:
+      - name: movie_id
+        description: Identifikator filmu.
+        data_tests:
+          - unique
+          - not_null
+      - name: title
+        description: Nazov filmu.
+        data_tests:
+          - not_null
+
+  - name: dim_date
+    description: Dimenzia datumov, v ktorych boli vytvorene hodnotenia.
+    columns:
+      - name: date_id
+        description: Kluc dátumu
+        data_tests:
+          - unique
+          - not_null
+      - name: date
+        description: datum.
+        data_tests:
+          - not_null
+
+  - name: dim_time
+    description: Dimenzia casu dna
+    columns:
+      - name: time_id
+        description: Kluc casu
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_rating
+    description: Faktova tabulka hodnoteni filmov pouzivatelmi.
+    columns:
+      - name: user_id
+        description: Pouzivatel, ktorý hodnotenie vytvoril.
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_user')
+              field: user_id
+      - name: movie_id
+        description: Hodnoteny film.
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_movie')
+              field: movie_id
+      - name: date_id
+        description: Datum hodnotenia.
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_id
+      - name: time_id
+        description: Cas hodnotenia.
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_time')
+              field: time_id
+      - name: rating
+        description: Hodnotenie filmu od 1 po 5.
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: [1, 2, 3, 4, 5]
+              quote: false
